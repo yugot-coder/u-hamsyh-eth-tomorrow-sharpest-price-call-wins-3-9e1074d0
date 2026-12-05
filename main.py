@@ -25,7 +25,21 @@ ENTRY = (
 )
 
 
+def _validate(entry: str) -> None:
+    """Gate check (competition rules): entry must be 1-600 characters.
+
+    Fail hard instead of writing an out-of-gate file, so a bad edit can
+    never silently produce an invalid submission.
+    """
+    n = len(entry)
+    if not 1 <= n <= 600:
+        raise SystemExit(f"entry violates 1-600 char gate: {n} chars")
+    if entry != entry.strip():
+        raise SystemExit("entry has leading/trailing whitespace")
+
+
 def main() -> None:
+    _validate(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
